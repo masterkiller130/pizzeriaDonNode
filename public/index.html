@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria</title>
+</head>
+<body>
+    <form = action="/" method="POST">
+        <h1> Ingrese su nombre </h1>
+        <input type= text name = "Nombre" required>
+        <h1> Seleccione el tamaño de la pizza </h1>
+        <select name = "Pizza" required>
+            <option value="Pizza">Pizza chica -$3.990</option>
+            <option value="Pizza">Pizza mediana -$5.990</option>
+            <option value="Pizza">Pizza grande -$7.990</option>
+        </select>
+        <h2> Seleccione un extra </h2>
+
+        <label class="option">
+
+        
+        <input type="checkbox" name = "Extras" value="Jamon"> Jamon -$500
+        <input type="checkbox" name = "Extras" value="Quesoextra"> Queso Extra -$500
+        <input type="checkbox" name = "Extras" value="Champiñones"> Champiñones -$500
+        <input type="checkbox" name = "Extras" value="Aceitunas"> Aceitunas -$500
+        <input type="checkbox" name = "Extras" value="Cebollas"> Cebollas -$500
+        <input type="checkbox" name = "Extras" value="Pimenton"> Pimenton -$500
+        <input type="checkbox" name = "Extras" value="Tocino"> Tocino -$500
+        </label>
+        <button type = "submit" ></button>
+    </form>
+    <br>
+    <a href="/pedidos">Ver lista de pedidos</a>
+    
+</body>
+</html>

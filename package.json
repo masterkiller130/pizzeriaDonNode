@@ -1,0 +1,21 @@
+{
+  "name": "pizzeriadonnode",
+  "version": "1.0.0",
+  "description": "Servidor de pizzería con Node y Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "pizzeria"
+  ],
+  "author": "Gonzalo",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
+
