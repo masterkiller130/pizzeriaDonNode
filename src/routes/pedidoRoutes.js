@@ -2,7 +2,7 @@ const express = require('express');
 
 const router = express.Router();
 
-const { procesarPizza } = require('../src/controllers/pedidoRoutes');
+const { procesarPizza } = require('../src/routes/pedidoRoutes');
 
 // Mostrar formulario
 router.get('/', (req, res) => {

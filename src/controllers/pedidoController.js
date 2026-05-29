@@ -1,6 +1,6 @@
 const {
     calcularPizza
-} = require('../models');
+} = require('../models/pedidoModel');
 
 function procesarPizza(req, res) {
 
