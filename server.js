@@ -4,26 +4,21 @@ const path = require('path');
 const routes = require('./src/routes/pedidoRoutes');
 
 const app = express();
+const PORT = 5000;
 
-const PORT = 3000;
-
-// Leer formularios
+// Middleware para leer formularios (¡Esencial!)
 app.use(express.urlencoded({ extended: true }));
 
-// Leer JSON
+// Middleware para leer JSON
 app.use(express.json());
 
-// Carpeta pública
+// Carpeta pública para archivos estáticos (HTML, CSS, JS locales)
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Usar rutas
+// Usar las rutas de la aplicación
 app.use('/', routes);
 
 // Iniciar servidor
 app.listen(PORT, () => {
-
-    console.log(
-        `Servidor funcionando en http://localhost:${PORT}`
-    );
-
+    console.log(`Servidor funcionando en: http://localhost:${PORT}`);
 });

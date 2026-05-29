@@ -1,107 +1,204 @@
+
 const pizzas = {
-    "Pizza Chica": 3990,
-    "Pizza Mediana": 5990,
-    "Pizza Grande": 7990
+
+    "Chica": 3990,
+    "Mediana": 5990,
+    "Grande": 7990
+
 };
 
-const ingredientesChica = {
-    "Jamon": 500,
-    "Queso Extra": 500,
-    "Champiñones": 500,
-    "Aceitunas": 500,
-    "Cebolla": 500,
-    "Pimenton": 500,
-    "Tocino": 500
-};
+const ingredientes = {
 
-const ingredientesMediana = {
-    "Jamon": 800,
-    "Queso Extra": 800,
-    "Champiñones": 800,
-    "Aceitunas": 800,
-    "Cebolla": 800,
-    "Pimenton": 800,
-    "Tocino": 800
-};
+    "Chica": {
 
-const ingredientesGrande = {
-    "Jamon": 1200,
-    "Queso Extra": 1200,
-    "Champiñones": 1200,
-    "Aceitunas": 1200,
-    "Cebolla": 1200,
-    "Pimenton": 1200,
-    "Tocino": 1200
+        "Jamon": 500,
+        "Queso Extra": 500,
+        "Champiñones": 500,
+        "Aceitunas": 500,
+        "Cebolla": 500,
+        "Pimentón": 500,
+        "Tocino": 500
+
+    },
+
+    "Mediana": {
+
+        "Jamon": 800,
+        "Queso Extra": 800,
+        "Champiñones": 800,
+        "Aceitunas": 800,
+        "Cebolla": 800,
+        "Pimentón": 800,
+        "Tocino": 800
+
+    },
+
+    "Grande": {
+
+        "Jamon": 1200,
+        "Queso Extra": 1200,
+        "Champiñones": 1200,
+        "Aceitunas": 1200,
+        "Cebolla": 1200,
+        "Pimentón": 1200,
+        "Tocino": 1200
+
+    }
+
 };
 
 function calcularPizza(tipoPizza, ingredientesSeleccionados) {
 
-    let total = pizzas[tipoPizza];
+    ingredientesSeleccionados =
+        ingredientesSeleccionados || [];
 
-    let tablaIngredientes;
+    let tipoFormateado =
+        String(tipoPizza).trim();
 
-    // Seleccionar tabla según tamaño
-    if (tipoPizza === "Pizza Chica") {
-        tablaIngredientes = ingredientesChica;
+    tipoFormateado =
+        tipoFormateado.charAt(0).toUpperCase() +
+        tipoFormateado.slice(1).toLowerCase();
+
+    if (!pizzas[tipoFormateado]) {
+
+        return `
+
+            <div class="alert alert-danger">
+
+                Pizza inválida
+
+            </div>
+
+        `;
     }
-    else if (tipoPizza === "Pizza Mediana") {
-        tablaIngredientes = ingredientesMediana;
-    }
-    else if (tipoPizza === "Pizza Grande") {
-        tablaIngredientes = ingredientesGrande;
-    }
 
-    let filasTabla = "";
+    let total =
+        pizzas[tipoFormateado];
 
-    // Recorrer ingredientes
+    let filas = "";
+
     ingredientesSeleccionados.forEach(ingrediente => {
 
-        if (tablaIngredientes[ingrediente]) {
+        const precioIngrediente =
+            ingredientes[tipoFormateado][ingrediente];
 
-            total += tablaIngredientes[ingrediente];
+        if (precioIngrediente) {
 
-            filasTabla += `
+            total += precioIngrediente;
+
+            filas += `
+
                 <tr>
-                    <td>${ingrediente}</td>
-                    <td>$${tablaIngredientes[ingrediente]}</td>
+
+                    <td class="text-light">
+
+                        ➕ ${ingrediente}
+
+                    </td>
+
+                    <td class="text-end text-light">
+
+                        $${precioIngrediente}
+
+                    </td>
+
                 </tr>
+
             `;
         }
+
     });
 
-    // Tabla HTML
-    const tablaHTML = `
-        <h1>Boleta Pizza</h1>
+    if (filas === "") {
 
-        <table border="1" cellpadding="10">
+        filas = `
 
             <tr>
-                <th>Concepto</th>
-                <th>Precio</th>
+
+                <td
+                    colspan="2"
+                    class="text-center text-light">
+
+                    Sin ingredientes extra
+
+                </td>
+
             </tr>
 
-            <tr>
-                <td>${tipoPizza}</td>
-                <td>$${pizzas[tipoPizza]}</td>
-            </tr>
+        `;
+    }
 
-            ${filasTabla}
+    return `
 
-            <tr>
-                <th>Total</th>
-                <th>$${total}</th>
-            </tr>
+        <h2 class="text-warning mb-4">
+
+            📋 Boleta Pizza
+
+        </h2>
+
+        <table
+            class="table table-dark table-striped table-bordered align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Concepto</th>
+
+                    <th class="text-end">
+
+                        Precio
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+
+                        🍕 Pizza ${tipoFormateado}
+
+                    </td>
+
+                    <td class="text-end">
+
+                        $${pizzas[tipoFormateado]}
+
+                    </td>
+
+                </tr>
+
+                ${filas}
+
+                <tr class="table-warning">
+
+                    <td class="fw-bold">
+
+                        Total
+
+                    </td>
+
+                    <td class="text-end fw-bold">
+
+                        $${total}
+
+                    </td>
+
+                </tr>
+
+            </tbody>
 
         </table>
-    `;
 
-    return tablaHTML;
+    `;
 }
 
 module.exports = {
-    pizzas,
-    ingredientesChica,
-    ingredientesMediana,
-    ingredientesGrande,
     calcularPizza
 };
+

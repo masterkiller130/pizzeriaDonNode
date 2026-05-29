@@ -1,53 +1,144 @@
-const {
-    calcularPizza
-} = require('../models/pedidoModel');
+
+const { calcularPizza } = require('../models/pedidoModel');
 
 function procesarPizza(req, res) {
 
-    const {
-        nombre,
-        pizza,
-        ingredientes
-    } = req.body;
+    const { nombre, pizza, ingredientes } = req.body;
 
-    // Si selecciona solo 1 ingrediente
-    let ingredientesSeleccionados = ingredientes;
+    let ingredientesSeleccionados = [];
 
-    // Convertir a array
-    if (!Array.isArray(ingredientesSeleccionados)) {
-        ingredientesSeleccionados = [ingredientesSeleccionados];
+    if (ingredientes) {
+
+        ingredientesSeleccionados = Array.isArray(ingredientes)
+            ? ingredientes
+            : [ingredientes];
+
     }
 
-    // Obtener tabla HTML desde el model
-    const tablaPizza = calcularPizza(
-        pizza,
-        ingredientesSeleccionados
+    let tablaPizza;
+
+    try {
+
+        tablaPizza = calcularPizza(
+            pizza,
+            ingredientesSeleccionados
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Error al calcular la pizza:",
+            error
+        );
+
+        tablaPizza = `
+
+            <div class="alert alert-danger">
+
+                Hubo un error al procesar el pedido.
+
+            </div>
+
+        `;
+    }
+
+    // FORZAR HTML
+    res.setHeader(
+        'Content-Type',
+        'text/html; charset=utf-8'
     );
 
-    // Mostrar respuesta
     res.send(`
 
-        <h1>Pedido Registrado</h1>
+        <!DOCTYPE html>
 
-        <h2>Cliente: ${nombre}</h2>
+        <html lang="es">
 
-        ${tablaPizza}
+        <head>
 
-        <br>
+            <meta charset="UTF-8">
 
-        <a href="/">
-            Volver al inicio
-        </a>
+            <meta
+                name="viewport"
+                content="width=device-width, initial-scale=1.0">
 
-        <br><br>
+            <title>Pedido Confirmado</title>
 
-        <a href="/pedidos">
-            Ver lista de pedidos
-        </a>
+            <!-- BOOTSTRAP CSS -->
+            <link
+                href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+                rel="stylesheet">
+
+        </head>
+
+        <body class="bg-dark text-light">
+
+            <div class="container py-5">
+
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-8">
+
+                        <div class="card bg-secondary text-light shadow-lg border-0 rounded-4">
+
+                            <div class="card-body p-5">
+
+                                <h1 class="text-center text-warning mb-4 fw-bold">
+
+                                    🍕 Pedido Registrado
+
+                                </h1>
+
+                                <div class="alert alert-success text-center fs-5">
+
+                                    Pedido realizado por:
+
+                                    <strong>
+                                        ${nombre || 'Invitado'}
+                                    </strong>
+
+                                </div>
+
+                                <div class="table-responsive mt-4">
+
+                                    ${tablaPizza}
+
+                                </div>
+
+                                <div class="text-center mt-5">
+
+                                    <a
+                                        href="/"
+                                        class="btn btn-warning btn-lg fw-bold">
+
+                                        ⬅ Volver al inicio
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        </body>
+
+        </html>
 
     `);
+
 }
 
 module.exports = {
     procesarPizza
 };
+
